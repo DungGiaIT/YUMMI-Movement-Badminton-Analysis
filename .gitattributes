@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.docx binary
+*.pdf binary
+# The model manifest verifies file bytes, including line endings.
+models/*.json -text

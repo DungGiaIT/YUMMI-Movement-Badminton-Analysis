@@ -1,0 +1,13 @@
+-r backend/requirements.txt
+ultralytics==8.4.254
+lap>=0.5.12
+opencv-python>=4.10
+numpy>=2
+scipy
+pandas
+scikit-learn==1.10.0
+requests
+pytest
+httpx
+ruff
+pyyaml

@@ -1,0 +1,40 @@
+.env
+.env.*
+!.env.example
+*.zip
+*.sqlite
+*.sqlite3
+*.mov
+*.avi
+*.mkv
+/docs/Nghiên cứu.docx
+.venv/
+*.log
+*.db*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+*.tsbuildinfo
+*.pt
+*.joblib
+*.mp4
+storage/*
+results/*
+datasets/raw/*
+datasets/processed/*
+knowledge_base/*
+!.gitkeep
+
+output/
+.playwright-cli/
+
+# Local reports with private recording frames
+/docs/Badminton-AI-Coach-Bao-cao-*.docx
+/docs/Badminton-AI-Coach-Bao-cao-*.pdf
+
+# Microsoft Office temporary files
+~$*
+/docs/mso*.tmp
+/docs/~*.tmp
