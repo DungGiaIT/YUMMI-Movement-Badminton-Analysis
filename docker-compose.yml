@@ -1,0 +1,51 @@
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/0
+    MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-1024}
+    WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+  volumes:
+    - ./storage:/app/storage
+    - ./models:/app/models:ro
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 10
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *runtime
+    command: celery -A backend.tasks:queue worker -l INFO --concurrency=1
+  web:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  postgres:

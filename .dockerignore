@@ -1,0 +1,6 @@
+*
+!backend
+!ai
+!experiments
+!requirements.txt
+**/__pycache__
