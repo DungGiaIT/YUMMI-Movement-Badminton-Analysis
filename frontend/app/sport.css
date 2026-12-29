@@ -1,0 +1,102 @@
+.segments{display:flex;padding:4px;gap:4px;background:#eff6ff;border:1px solid #c9dfff;border-radius:15px}
+.segments button,.study .segments button:not(.action){display:flex;align-items:center;justify-content:center;flex:1;gap:7px;min-height:42px;background:transparent;border:0;color:#0b2044;padding:7px;font-size:14px;border-radius:11px;font-weight:800}
+.segments button[aria-pressed=true],.study .segments button[aria-pressed=true],.study .rail button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.study .people button[aria-pressed=true]{background:#c8e3ff;color:#064aaf}
+.study .people button+button[aria-pressed=true]{background:#ffe2cc;color:#bc4e00}
+.tag{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:8px;background:var(--blue);color:white;font-weight:900;font-size:19px}
+.tag.B{background:#ff710c}
+.study .person[aria-pressed=true]{border-color:var(--blue);background:#d9edff}
+.study .person:not([aria-pressed=true]){background:white}
+.study .person{font-size:17px!important}
+.person p{font-size:13px;font-weight:600}
+.study .cta:not(.action){background:var(--lime);color:var(--ink);border:0;font-size:23px;padding:14px}
+.study .screen{scroll-margin-top:85px;overflow:hidden;border-radius:13px}
+.study .screen video,.study .screen img{object-fit:contain;width:100%;height:100%}
+.study .controls{margin:0;gap:6px}
+.study h3{display:flex;gap:10px;align-items:center}
+.study .evidence{background:#10274a;border-radius:13px;color:white}
+.evidence p{color:#dfedff}
+.study .tip{border:0}
+.study summary{list-style:revert}
+.study details[open]>summary{margin-bottom:10px}
+.study details{scroll-margin-top:90px}
+.study td{font-size:14px}
+.study .action{background:var(--lime);color:var(--ink)}
+.study .row button[aria-label="Quay lại"]{border:0;background:transparent;padding:0}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.numbers>div{font-size:14px;padding:15px;font-weight:750}
+.numbers svg{flex-shrink:0;color:#183e75}
+.rail{display:flex;gap:7px;overflow-x:auto;padding:0 0 7px}
+.rail button{flex-shrink:0;display:grid;justify-items:center;gap:4px}
+.courtview{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:14px}
+.courtview svg{width:100%;max-height:470px}
+.courtview .tile{padding:10px}
+.bar{background:#e0ecfd;border-radius:9px;overflow:hidden;margin-top:5px}
+.bar div{height:9px;border-radius:9px;background:currentColor}
+.ring{width:205px;height:205px;border-radius:50%;padding:15px}
+.ring>div{height:100%;border-radius:50%;display:grid;align-content:center;background:#fcfdff}
+.ring h2{font-size:58px}
+.still{width:min(100%,460px);border-radius:13px;max-height:240px;object-fit:cover}
+.center>.tile{width:min(100%,460px)}
+.spin,.pending{border:3px solid #d6e6fa;width:18px;height:18px;border-radius:50%}
+.spin{border-top-color:#146bff;animation:rotate 1s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:940px){
+nav a{padding:10px 9px;font-size:13px}
+.topbar .wordmark{font-size:23px}
+.welcome{padding:22px 15px 17px}
+.welcome p{font-size:13px}
+.welcome h2{font-size:41px}
+.overview{gap:16px}
+.quick{font-size:11px}
+.quick b{font-size:16px}
+}
+@media(max-width:800px){
+body{font-size:14px}
+aside{position:relative;backdrop-filter:none;background:none;border:0}
+.topbar,main{width:92%}
+.topbar{height:76px}
+.topbar .wordmark,.wordmark{font-size:26px}
+.wordmark svg{width:39px}
+nav{background:white;position:fixed;bottom:0;left:0;width:100%;z-index:30;justify-content:space-evenly;border-top:1px solid var(--line);padding:7px 8px max(7px,env(safe-area-inset-bottom));gap:4px;box-shadow:0 -3px 20px #335c9208}
+aside nav a{flex:1;flex-direction:column;padding:7px 1px;font-size:12px;gap:3px;max-width:110px}
+nav svg{width:23px;height:23px}
+main{padding:12px 0 115px}
+h1{font-size:35px}
+h3,.study h3{font-size:22px}
+.overview{grid-template-columns:1fr;gap:23px}
+.welcome{gap:27px;padding:24px 17px 20px}
+.welcome h2{font-size:clamp(39px,10.7vw,56px)}
+.illustration{width:min(50%,243px);top:5%;right:1%}
+.authpage{display:block;padding:0}
+.authbox{background:linear-gradient(#e5f4ff,#fff,#eaf5ff);box-shadow:none;display:flex;flex-direction:column;align-items:stretch;border-radius:0;min-height:100dvh}
+.authbrand{padding:19px 20px 10px}
+.athlete{aspect-ratio:464/400;max-width:500px;margin:auto}
+.authcontent{padding:12px 22px 25px}
+.authcontent h1{font-size:43px}
+.authcontent p{margin:11px 0 18px}
+.authcontent form{gap:12px}
+.authswitch{font-size:14px}
+.register .athlete{width:94%}
+.register .authcontent{padding-top:4px}
+.tile,.panel{padding:13px}
+.sessionmain{gap:13px}
+.sessionmain strong{font-size:16px}
+.stack{gap:13px}
+.quick{font-size:11px}
+.quick b{font-size:16px}
+.study .segments button:not(.action){font-size:12px;gap:4px;padding:6px 2px}
+.numbers>div{padding:12px 9px;gap:7px;font-size:11.5px}
+.numbers svg{width:20px}
+.numbers h2{font-size:25px}
+.courtview{grid-template-columns:1.25fr 1fr;gap:9px}
+.courtview .stack{gap:7px;font-size:12px}
+.courtview .tile{padding:7px}
+.study td,.study th{font-size:12px;padding:6px 3px}
+.study .screen{scroll-margin-top:10px}
+.study .controls button{font-size:12px}
+.row.titlebar{gap:6px}
+.cta,.study .cta:not(.action){font-size:21px}
+}
+@media(max-width:370px){.topbar .wordmark,.wordmark{font-size:21px}.slant{font-size:19px}.sessionmain{gap:8px}.study h1{font-size:28px}.numbers svg{display:none}.tag{width:23px;height:24px;font-size:15px}.welcome h2{font-size:34px}.welcome p{font-size:12px}.cta{font-size:18px;gap:6px}}
+.numbers h2{ text-transform:none }
