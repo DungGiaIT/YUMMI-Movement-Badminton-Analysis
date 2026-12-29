@@ -1,0 +1,183 @@
+.account .hero {
+  min-height: 260px;
+}
+.formbox {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+  margin: 20px auto;
+}
+.formbox input,
+.study input,
+.study select {
+  display: block;
+  border: 1px solid #b4c6de;
+  background: white;
+  padding: 9px;
+  color: #0a1c36;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.formbox input,
+.pairs select {
+  width: 100%;
+}
+.study {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.study h3 {
+  font-size: 23px;
+}
+.study button:not(.action),
+.controls button,
+.study summary {
+  border: 1px solid #c9d9ec;
+  background: #edf5ff;
+  color: #173962;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 800;
+}
+.study button:hover:not(.action),
+.controls button:hover {
+  background: #d5e8ff;
+}
+.study button:disabled,
+.controls button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+}
+.study input[type="number"] {
+  width: 108px;
+}
+.study input[type="range"] {
+  flex: 1;
+  min-width: 115px;
+}
+.screen {
+  width: 100%;
+  position: relative;
+  background: #041129;
+  margin: auto;
+}
+.screen video,
+.screen img,
+.screen svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+.screen svg {
+  cursor: crosshair;
+}
+.tip {
+  background: #edf6ff;
+  padding: 16px;
+  border-left: 4px solid #2469c6;
+}
+.study progress {
+  width: 100%;
+  accent-color: #2678cf;
+}
+.maps,
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(120px, 230px) 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.maps svg {
+  width: 100%;
+}
+.evidence {
+  display: grid;
+  padding: 20px;
+  gap: 7px;
+  font-size: 14px;
+}
+.evidence b {
+  color: #d3fa52;
+  font-size: 17px;
+}
+.study td,
+.study th {
+  text-align: right;
+  padding: 8px;
+  border-bottom: 1px solid #ebeff5;
+}
+.study td:first-child,
+.study th:first-child {
+  text-align: left;
+}
+@media (max-width: 1080px) {
+  nav a {
+    padding: 10px 14px;
+  }
+  aside .connection {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  nav a {
+    padding: 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  nav a {
+    padding: 6px 2px;
+    font-size: 10px;
+    clip-path: none;
+  }
+  .account .hero {
+    min-height: 360px;
+  }
+  .maps,
+  .pairs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .maps svg {
+    max-width: 210px;
+    margin: auto;
+  }
+  .study td,
+  .study th {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .study h3 {
+    font-size: 18px;
+  }
+  .clip {
+    gap: 6px;
+  }
+  .study .action {
+    font-size: 15px;
+  }
+  .study {
+    padding: 12px;
+  }
+  .study .controls button {
+    font-size: 12px;
+  }
+}
