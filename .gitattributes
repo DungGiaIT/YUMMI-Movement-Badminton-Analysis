@@ -5,3 +5,4 @@
 *.pdf binary
 # The model manifest verifies file bytes, including line endings.
 models/*.json -text
+models/*.json whitespace=cr-at-eol
