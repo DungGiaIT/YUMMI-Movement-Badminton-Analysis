@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton AI Coach • Kiểm tra nhãn</title>
+<style>
+*{box-sizing:border-box}body{background:#091a31;color:#eaf3ff;font:16px/1.6 system-ui;max-width:1050px;margin:auto;padding:20px}
+h1{font-size:26px;margin:6px 0}b{color:#cefa32}p{color:#c6d5e5}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+canvas{width:100%;cursor:crosshair;background:#000}
+section{background:#122c4e;padding:16px}button,select{padding:10px;background:#24476c;color:white;border:1px solid #4f7093;cursor:pointer;font:inherit;margin:4px}
+button:hover,button[aria-pressed=true]{background:#cefa32;color:#102443}button:disabled{opacity:.4;cursor:default}
+@media(max-width:720px){main{display:block}}
+</style>
+<h1>Kiểm tra nhãn <b>• Đánh đơn</b></h1>
+<p>Chọn khớp theo bên trái hoặc phải của vận động viên. Bấm lên ảnh để sửa vị trí rồi xác nhận trạng thái. Nhãn tự động chưa được xác minh. Tải bản nháp trước khi đóng trang.</p>
+<button id="prev">← Trước</button><select id="frame" aria-label="Khung hình"></select><button id="next">Sau →</button>
+<main><div><canvas width="560" height="560"></canvas><small>Màu vàng là gợi ý. Xanh là điểm đã xác nhận. Dấu cộng là khớp đang chọn.</small></div>
+<section><b id="count"></b><p><select id="side" aria-label="Người chơi"><option value="Top_Player">Người ở xa</option><option value="Bottom_Player">Người ở gần</option></select></p>
+<select id="joint" aria-label="Điểm khớp"></select><p id="score"></p>
+<button data-v="2">2 · Nhìn thấy</button><button data-v="1">1 · Bị che, xác định được vị trí</button><button data-v="0">0 · Không xác định</button>
+<p><button id="clear">Bỏ xác nhận</button><button id="save">Tải bản nháp</button></p>
+<label>Mở bản nháp <input id="resume" type="file" accept=".json"></label>
+<p><button id="export" disabled>Xuất nhãn YOLO cho khung này</button></p>
+<small>Kiểm tra đủ 34 điểm của hai người trước khi xuất. Nếu hộp bao sai, bỏ qua ảnh đó và sửa hộp trước khi dùng để huấn luyện.</small>
+</section></main>
+<script>
+const data=__SAMPLES__, keys=Object.keys(data), el=id=>document.getElementById(id);
+const frame=el('frame'),side=el('side'),joint=el('joint'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const names=['Mũi','Mắt trái','Mắt phải','Tai trái','Tai phải','Vai trái','Vai phải','Khuỷu trái','Khuỷu phải','Cổ tay trái','Cổ tay phải','Hông trái','Hông phải','Gối trái','Gối phải','Mắt cá trái','Mắt cá phải'];
+keys.forEach(k=>frame.add(new Option(k,k)));names.forEach((n,i)=>joint.add(new Option(n,i)));
+let edits={},image=new Image(),x,y,size;
+function person(){return data[frame.value].people[side.value]}
+function key(i){return frame.value+'/'+side.value+'/'+i}
+function point(i){return edits[key(i)]||[...(person().keypoints?.[i]?.slice(0,2)||[0,0]),null]}
+function draw(){
+ const [l,t,r,b]=person().bbox;size=Math.max(r-l,b-t)*1.35;x=(l+r-size)/2;y=(t+b-size)/2;
+ ctx.clearRect(0,0,560,560);if(image.naturalWidth)ctx.drawImage(image,x,y,size,size,0,0,560,560);
+ const z=560/size;ctx.strokeStyle='#cefa32';ctx.strokeRect((l-x)*z,(t-y)*z,(r-l)*z,(b-t)*z);
+ for(let i=0;i<17;i++){
+ const [u,v,state]=point(i),a=(u-x)*z,c=(v-y)*z;
+ joint.options[i].text=names[i]+' · '+(state??'?');
+ if(state===0)continue;
+ ctx.fillStyle=state===null?'#ffcb44':'#00ffad';ctx.beginPath();ctx.arc(a,c,4,0,7);ctx.fill();
+ if(i===joint.selectedIndex){ctx.strokeStyle='#ff3370';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a-12,c);ctx.lineTo(a+12,c);ctx.moveTo(a,c-12);ctx.lineTo(a,c+12);ctx.stroke()}
+ }
+ const done=Object.entries(edits).filter(([k,v])=>k.startsWith(frame.value+'/')&&v[2]!==null).length;
+ el('count').textContent=(frame.selectedIndex+1)+' / '+keys.length+' khung • '+done+' / 34 điểm đã duyệt';
+ el('export').disabled=done!==34;
+ el('score').textContent='Độ tin cậy gợi ý ban đầu: '+(person().keypoints?.[joint.selectedIndex]?.[2]?.toFixed(3)??'thiếu');
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',point(joint.selectedIndex)[2]===Number(b.dataset.v)));
+}
+function show(){image=new Image();image.onload=draw;image.src='data:image/jpeg;base64,'+data[frame.value].image}
+frame.onchange=show;side.onchange=joint.onchange=draw;
+el('prev').onclick=()=>{frame.selectedIndex=Math.max(0,frame.selectedIndex-1);show()};
+el('next').onclick=()=>{frame.selectedIndex=Math.min(keys.length-1,frame.selectedIndex+1);show()};
+canvas.onclick=e=>{const rect=canvas.getBoundingClientRect();edits[key(joint.selectedIndex)]=[Math.max(0,Math.min(1280,x+size*(e.clientX-rect.left)/rect.width)),Math.max(0,Math.min(720,y+size*(e.clientY-rect.top)/rect.height)),null];draw()};
+document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{
+ const i=joint.selectedIndex,p=point(i),state=Number(btn.dataset.v);
+ if(state&&(!p[0]&&!p[1]))return alert('Chọn vị trí khớp trước.');
+ edits[key(i)]=state?[p[0],p[1],state]:[0,0,0];joint.selectedIndex=(i+1)%17;draw()
+});
+el('clear').onclick=()=>{delete edits[key(joint.selectedIndex)];draw()};
+function save(name,text){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('save').onclick=()=>save('kapal-review.json',JSON.stringify(edits));
+el('resume').onchange=async e=>{try{
+ const draft=JSON.parse(await e.target.files[0].text());
+ for(const [k,v] of Object.entries(draft)){
+ const [f,s,i]=k.split('/');
+ if(!data[f]?.people?.[s]||!names[i]||k!==[f,s,i].join('/')||!Array.isArray(v)||v.length!==3||![null,0,1,2].includes(v[2])||!v.slice(0,2).every(Number.isFinite)||v[0]<0||v[0]>1280||v[1]<0||v[1]>720)throw Error();
+ }edits=draft;draw()
+}catch{alert('Bản nháp không hợp lệ.')}};
+el('export').onclick=()=>{
+ const lines=Object.entries(data[frame.value].people).map(([s,r])=>{
+ const [l,t,a,b]=r.bbox; const line=[0,(l+a)/2560,(t+b)/1440,(a-l)/1280,(b-t)/720];
+ for(let i=0;i<17;i++){const [x,y,v]=edits[frame.value+'/'+s+'/'+i];line.push(x/1280,y/720,v)}
+ return line.join(' ')
+ });save(frame.value+'.txt',lines.join('\n')+'\n')
+};show()
+</script></html>

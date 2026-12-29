@@ -1,0 +1,6 @@
+# Experiment only. Not validated on another singles session.
+weights = "results/head28/distilled.pt"
+device = "cpu"
+confidence = 0.35
+image_size = 640
+max_frames = 0
